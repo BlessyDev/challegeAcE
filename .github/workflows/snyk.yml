@@ -1,0 +1,17 @@
+name: Snyk Container Scan
+on: workflow_dispatch # This lets you start the scan manually
+
+jobs:
+  snyk_scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Snyk Container Test
+        uses: snyk/actions/docker@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          image: afitnerd/todo-java-app:latest
+          args: --app-vulns --exclude-base-image-vulns
